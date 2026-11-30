@@ -4,6 +4,8 @@
 
 同一套评分规则（提示词 `prompts/score-v5.txt`）做了两版，用同一个模型、同一批样本实测，比较直接写代码和用低代码平台在 token、延迟、结果一致性和开发量上的差别。评分内核取自原来的回复质检项目；样本是 8 段自编对话（`samples/conversations.json`），不含真实客户信息。
 
+> 延伸实验：将本仓库 `score-v5` 规则通过 4-bit QLoRA 蒸馏到本地 Qwen2.5-3B（输入 token 降 78%，严格校验通过率 91.7%）→ [reply-qc-qlora](https://github.com/Winkless213/reply-qc-qlora) ｜ [Hugging Face 权重](https://huggingface.co/mecrycolds/qwen2.5-3b-trade-qc-qlora)
+
 | | 代码版 | 平台版 |
 |---|---|---|
 | 评分 | `code-version/score.py`，单个 Python 文件，只用标准库 | Dify 工作流 `dify/reply-qc-score.yml` |
